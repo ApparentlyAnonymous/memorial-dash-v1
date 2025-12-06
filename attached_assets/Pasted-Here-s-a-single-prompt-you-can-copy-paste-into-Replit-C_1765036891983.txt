@@ -1,0 +1,501 @@
+Here’s a single prompt you can **copy–paste into Replit Chat** 👇
+
+---
+
+**PROMPT TO PASTE INTO REPLIT CHAT**
+
+You are my coding assistant inside Replit.
+
+I’m building a SaaS-style dashboard called **Timeli** using **Next.js + App Router + TypeScript + Tailwind** (use whatever Tailwind setup the current Replit template prefers).
+
+Please **set up the full frontend structure** for this app, including routes, components, and dummy data. No backend or database yet—just in-memory data and mock values.
+
+---
+
+## 1. Tech + Project Setup
+
+* Use **Next.js App Router** with the `app/` directory.
+* Use **TypeScript** for all files (`.tsx`).
+* Use **Tailwind CSS** utility classes for styling (follow whatever Tailwind configuration is already present in this Replit project).
+* Organize UI into reusable components under `components/`.
+
+Create (or update) this structure:
+
+* `app/`
+
+  * `layout.tsx`
+  * `page.tsx` (can be a simple landing page)
+  * `dashboard/page.tsx` **(main logged-in dashboard)**
+  * `memorials/[id]/edit/page.tsx` **(memorial editor view)**
+* `components/dashboard/`
+
+  * `Sidebar.tsx`
+  * `TopBar.tsx`
+  * `StatCard.tsx`
+  * `RecentMemorialCard.tsx`
+  * `AiToolCard.tsx`
+  * `UpgradeCard.tsx`
+* `components/memorial/`
+
+  * `MemorialTabs.tsx`
+  * `OverviewTab.tsx`
+  * `BiographyTab.tsx`
+  * `TimelineTab.tsx`
+  * `GalleryTab.tsx`
+  * `AiToolsTab.tsx`
+  * `ThemeTab.tsx`
+  * `PublishTab.tsx`
+  * `AnalyticsManagementTab.tsx`
+* `components/shared/`
+
+  * `PrimaryButton.tsx`
+  * `SecondaryButton.tsx`
+  * `Modal.tsx`
+  * `ProgressBar.tsx`
+
+Use **dummy data** (hardcoded arrays/objects) for memorials, analytics, and tributes.
+
+---
+
+## 2. Dashboard Navigation Structure
+
+### Left Sidebar Navigation
+
+Implement a left sidebar component `Sidebar.tsx` with these nav items:
+
+* Home
+* Memorials
+
+  * Create New Memorial
+  * My Memorials
+  * **Analytics & Management** (linking to the memorial editor’s Analytics tab when applicable)
+* Family Vault (Premium)
+* AI Tools
+
+  * AI Story Builder
+  * AI Moving Image
+  * AI Voice Tribute
+  * AI Slideshow Creator
+* Media Library
+* Profile & Billing
+* Settings
+* Support
+
+The active item should be styled differently (e.g., different background).
+
+### Top Bar
+
+Create a `TopBar.tsx` with:
+
+* Search input: placeholder “Search memorials, names...”
+* “Create Memorial” primary button
+* Simple profile avatar/menu placeholder (e.g. circle with initial)
+
+Use this top bar on `app/dashboard/page.tsx` and optionally on the memorial editor.
+
+---
+
+## 3. Dashboard — Home Page (`/dashboard`)
+
+Create `app/dashboard/page.tsx` that uses `Sidebar` + `TopBar`.
+
+### Headline & Copy
+
+* **Headline:** `Welcome to Timeli — A Place Where Every Memory Lives Forever`
+* **Subhead:** `Create memorials, preserve stories, and bring loved ones to life with AI-powered tools.`
+* **Primary action button:** `Create a New Memorial` (same behavior as “Create Memorial” in top bar; for now it can just open a modal or log to console).
+
+### Section A: Recent Memorials
+
+* Section title: `Recent Memorials`
+* Subtext: `"Pick up where you left off."`
+* Show a horizontal list or grid of cards using `RecentMemorialCard`.
+
+Each **Recent Memorial Card** includes:
+
+* Name (e.g. “Dorothy Lane”)
+* Progress bar (use `ProgressBar` component) with text like **“45% Complete”**
+* CTA button: **“Continue Editing”** (links to `/memorials/[id]/edit` using dummy `id`)
+
+### Section B: Your AI Tools
+
+* Section title: `Your AI Tools`
+* Subtext: `"Enhance your memorials with AI"`
+
+Cards for each tool (use `AiToolCard`):
+
+1. **AI Story Builder**
+
+   * “Turn memories into beautifully written life stories.”
+
+2. **AI Moving Image**
+
+   * “Bring old photos to life with subtle, respectful animation.”
+
+3. **AI Voice Tribute**
+
+   * “Generate a gentle, meaningful voice narration.”
+
+4. **AI Slideshow Creator**
+
+   * “Create cinematic timelines in one click.”
+
+Each card should have a **“Try Now”** button (for now it can be a no-op or `console.log`).
+
+### Section C: Upgrade Prompt
+
+Create an `UpgradeCard`:
+
+* **Headline:** `Unlock the Full Timeli Experience`
+* **Subtext:** `Family Vault + Unlimited AI Tools + Priority Support`
+* CTA button: `Upgrade to Premium`
+
+---
+
+## 4. “Create Memorial” Flow
+
+We don’t need a full backend flow yet; just a **two-step modal** or wizard triggered from the “Create Memorial” buttons.
+
+Implement this as a `Modal` + internal state in `dashboard/page.tsx`.
+
+### Step 1: Basic Details
+
+Fields:
+
+* Full Name (text input)
+* Date of Birth (date input)
+* Date of Passing (date input)
+* Relation to You (select or text)
+* Profile Photo (file input — can just show filename or ignore upload for now)
+
+Copy:
+
+* **Headline:** `Start a Memorial`
+* CTA buttons: **“Continue”** and **“Cancel”**
+
+### Step 2: Memorial Type
+
+Options displayed as boxes:
+
+1. **Standard Memorial (Free)**
+
+   * Description: `“A beautiful page with timeline, gallery, biography, and tributes.”`
+
+2. **Family Vault Memorial (Premium)**
+
+   * Description: `“Full-featured memorial with private family access + unlimited AI tools.”`
+
+User selects one, then clicks:
+
+* CTA: **“Create Memorial”**
+* For now: just create a dummy memorial object, add it to an in-memory list, and navigate to `/memorials/[id]/edit` using that new `id`.
+
+---
+
+## 5. Memorial Editor UX (`/memorials/[id]/edit`)
+
+Create `app/memorials/[id]/edit/page.tsx` that shows:
+
+* `Sidebar`
+* A top bar (can reuse `TopBar` or a simpler variant)
+* A `MemorialTabs` component with these tabs:
+
+Tabs:
+
+* Overview
+* Biography
+* Timeline
+* Gallery
+* AI Tools
+* Theme & Layout
+* Publish
+* **Analytics & Management** (new tab)
+
+Use simple local state to track active tab.
+
+---
+
+### 5.1 Overview Tab
+
+Component: `OverviewTab.tsx`
+
+* **Header:** `Let’s Build Their Story, One Piece at a Time`
+* **Subtext:** `“Fill in the details, upload photos, and use AI to enhance the tribute.”`
+
+Sections (basic layout only, no real saving yet):
+
+* Basic info: show editable fields (name, dates, relation) in a small card
+* Featured photo: placeholder box
+* Quick Actions (buttons):
+
+  * `Upload Photos`
+  * `Add Timeline Event`
+  * `Generate AI Story`
+  * `Invite Family Members`
+
+Buttons can be no-op or `console.log` for now.
+
+---
+
+### 5.2 Biography Tab
+
+Component: `BiographyTab.tsx`
+
+* **Header:** `Tell Their Story`
+* Buttons:
+
+  * `Write Manually`
+  * `Use AI Story Builder`
+* Below buttons, show an AI helper text:
+
+  > “Share memories, milestones, stories, or notes. AI will turn them into a beautifully written biography.”
+
+Include a large textarea for manual writing.
+
+---
+
+### 5.3 Timeline Tab
+
+Component: `TimelineTab.tsx`
+
+* **Header:** `Build the Timeline of Their Life`
+* Copy: `“Add moments that mattered — from childhood memories to life achievements.”`
+* Button: `Add Timeline Event`
+
+Show a simple list of dummy timeline events with fields:
+
+* Title
+* Date
+* Description
+* Optional photo thumbnail placeholder
+* Each event has an **“AI Enhance This Event”** button.
+
+---
+
+### 5.4 Gallery Tab
+
+Component: `GalleryTab.tsx`
+
+* **Header:** `A Place for Every Photo & Video`
+* **Subtext:** `“Upload photos, videos, documents, and voice notes.”`
+* Buttons:
+
+  * `Upload`
+  * `AI Enhance` (with a small “Premium” badge on the button)
+
+Display some dummy image placeholders in a grid.
+
+---
+
+### 5.5 AI Tools Tab
+
+Component: `AiToolsTab.tsx`
+
+* **Header:** `AI Tools to Preserve Their Memory`
+
+List tools with cards:
+
+1. AI Story Builder
+2. AI Moving Image
+3. AI Voice Tribute
+4. AI Slideshow Creator
+5. AI Image Restoration (optional future tool)
+
+Each card should show:
+
+* Name
+* Short description
+* Estimated processing time (e.g. “~30 seconds”)
+* Button: `Try Now`
+
+---
+
+### 5.6 Theme & Layout Tab
+
+Component: `ThemeTab.tsx`
+
+* **Header:** `Choose a Style That Reflects Their Life`
+* Options as selectable cards:
+
+  * Classic
+  * Modern
+  * Minimal
+  * Journal
+  * Cinematic (Premium badge)
+
+For now, selecting a theme just updates local state and visually marks it as selected.
+
+---
+
+### 5.7 Publish Tab
+
+Component: `PublishTab.tsx`
+
+* **Headline:** `Your Memorial Is Ready to Go Live`
+
+* Toggles / controls:
+
+  * Public / Private (single toggle)
+  * Password Protection (text input for password)
+  * Family-Only Mode (Premium) (toggle with small “Premium” label)
+
+* CTA: **`Publish Memorial`**
+
+Add microcopy under the button:
+
+> “You can always update or add more later.”
+
+---
+
+## 6. NEW: Analytics & Management Tab
+
+Component: `AnalyticsManagementTab.tsx`
+
+This is important—please implement it clearly with dummy data.
+
+**Header:**
+`See How Their Memorial Is Being Visited & Shared`
+
+**Subtext:**
+`“View memorial activity, manage tributes, and keep this space safe and respectful.”`
+
+### A) Analytics Section
+
+Layout: A simple grid of cards.
+
+Cards:
+
+1. **Total Views**
+
+   * Large number (e.g. `1,248`)
+   * Caption: “Number of times this memorial has been viewed.”
+
+2. **Unique Visitors**
+
+   * Number (e.g. `532`)
+   * Caption: “How many unique people have visited this memorial.”
+
+3. **Recent Activity**
+
+   * Small list of dummy events:
+
+     * “Sarah left a tribute · 2 hours ago”
+     * “3 people viewed the memorial today”
+     * “John sent a virtual candle gift”
+
+4. **Engagement Overview**
+
+   * Show stats like:
+
+     * Tributes received: `24`
+     * Messages sent: `15`
+     * Gifts & candles: `9`
+
+Use mock data defined in the component or a dummy data file.
+
+### B) Memorial Management Section
+
+**Subheader:** `Manage Messages, Tributes & Gifts`
+
+Copy underneath:
+
+> “Review everything that’s been shared on this memorial. Approve, hide, or report content to keep this space safe and comforting.”
+
+Create **tabs or filters** within this section:
+
+* All
+* Messages
+* Tributes
+* Gifts & Candles
+* Reported
+
+Each item row/card should show:
+
+* Sender name (e.g. “Guest”, “Sarah K.”)
+* Type (Message / Tribute / Gift)
+* Time (e.g. “2 hours ago”)
+* Content preview (short text)
+* If it’s a gift, show type like “Candle”, “Flowers”.
+
+Actions **(buttons on each item)**:
+
+* `Approve`
+* `Hide`
+* `Delete`
+* `Report`
+
+For now, make these update local React state only (e.g. move an item from “Pending” to “Approved”, or mark as “Reported”)—no backend.
+
+At the bottom include small microcopy:
+
+> “Only approve content that feels respectful. You can change your decision at any time.”
+
+---
+
+## 7. Family Vault (Premium) Page (optional route later)
+
+Later, create `/family-vault` with this copy:
+
+* **Headline:** `A Private, Shared Space for Your Entire Family`
+* **Subhead:** `Preserve stories, photos, documents, and generations of memories — all in one secure vault.`
+* Features list:
+
+  * Unlimited memorials
+  * Unlimited storage
+  * All AI tools included
+  * Invite up to 20 family members
+  * Private Vault Link
+  * Shared timelines, family trees, and albums
+  * Priority Support
+  * *(optional)* “Shared analytics & controls across all family memorials”
+* CTA button: `Upgrade to Timeli Premium`
+
+---
+
+## 8. Profile & Billing Page (optional later)
+
+Create a stub route `/profile` or `/settings/profile`:
+
+* Header: `Manage Your Account`
+* Sections:
+
+  1. Profile Information
+  2. Subscription Plan
+  3. Payment Methods
+  4. Invoices
+  5. Delete Account
+* Upgrade prompt: `Upgrade to unlock unlimited AI tools and Family Vault.`
+
+---
+
+## 9. Support Page (optional later)
+
+Route: `/support`:
+
+* Header: `We’re Here to Help`
+* Sections:
+
+  * Help Center
+  * Contact Support
+  * FAQs
+  * “Book a 15-min Setup Call”
+
+---
+
+## 10. Implementation Notes
+
+* Use simple **dummy data** for:
+
+  * Memorials list
+  * Timeline events
+  * Gallery items
+  * Analytics metrics
+  * Messages/tributes/gifts
+* Don’t wire to any backend yet.
+* Focus on **clean layout**, **correct file structure**, and **working tab/section navigation**.
+* When you generate code, please:
+
+  * Show the **file path** for each block (e.g. `app/dashboard/page.tsx`).
+  * Ensure imports between components are correct.
+
+Please now generate all the necessary files and code for this structure in this Replit project.
